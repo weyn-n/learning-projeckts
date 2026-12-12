@@ -1,13 +1,16 @@
 {% extends "base.html" %}
 
-
 {% block content %}
     <div class="board">
 
             <div class="navbar">
                 <p>Math Game</p>
-                <button>Account</button>
+                <button id="accountButtom">Account</button>
             </div>
 
         </div>
+{% endblock %}
+
+{% block scripts %}
+        <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 {% endblock %}
