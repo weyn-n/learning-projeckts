@@ -37,18 +37,13 @@ body {
 .navbar button {
     position: absolute;
     right: 25px;
-
     background-color: #2563EB;
     color: #FFFFFF;
-
     width: 100px;
     height: 35px;
-
     border: none;
     border-radius: 8px;
-
     font-size: 14px;
     font-weight: 600;
-
     cursor: pointer;
 }
