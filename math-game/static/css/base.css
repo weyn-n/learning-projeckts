@@ -1,0 +1,54 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #0284C7;
+}
+
+.board {
+    height: 400px;
+    width: 700px;
+    background-color: #FFFFFF;
+    border-radius: 8px; 
+}
+
+.navbar {
+    height: 50px;
+    width: 100%;
+    background-color: #e0f2fe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: 8px;
+}
+
+.navbar p {
+    text-align: center;
+}
+
+.navbar button {
+    position: absolute;
+    right: 25px;
+
+    background-color: #2563EB;
+    color: #FFFFFF;
+
+    width: 100px;
+    height: 35px;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
