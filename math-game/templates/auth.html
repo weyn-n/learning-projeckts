@@ -7,41 +7,49 @@
 {% block button %}<button id="backButton">Back</button>{% endblock %}
 
 {% block content %}
-            
-    <!-- sign in -->
-    <form>
-        <p>Sign in</p>
+    
+    <div class="auth-card">
 
-        <div class="form-group">
-            <label for="username">Username</label>
-            <input type="text" id="username" name="username" placeholder="Entry your username" required>
-        </div>
+        <!-- sign up -->
+        <form>
+            <p>Sign up</p>
+        
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Entry your username" required>
+            </div>
+        
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="text" id="password" name="password" placeholder="Entry your password" required>
+            </div>
+        
+            <button>Create Account</button>
+        
+            <p>Already have an account?<button type="button">Sign In</button></p>
+        </form>
+        
+        <!-- sign in -->
+        <form hidden>
+            <p>Sign in</p>
+        
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Entry your username" required>
+            </div>
+        
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="text" id="password" name="password" placeholder="Entry your password" required>
+            </div>
+        
+            <button>Sign In</button>
+        
+            <p>Don't have an account?<button type="button">Create Account</button></p>
+        </form>
 
-        <div class="form-group">
-            <label for="password">Password</label>
-            <input type="text" id="password" name="password" placeholder="Entry your password" required>
-        </div>
-
-        <button type="button">Already have an account?</button>
-    </form>
-
-    <!-- sign up -->
-    <form hidden>
-        <p>Sign up</p>
-
-        <div class="form-group">
-            <label for="username">Username</label>
-            <input type="text" id="username" name="username" placeholder="Entry your username" required>
-        </div>
-
-        <div class="form-group">
-            <label for="password">Password</label>
-            <input type="text" id="password" name="password" placeholder="Entry your password" required>
-        </div>
-
-        <button type="button">Don't have an account?</button>
-    </form>
-
+    </div>
+    
 {% endblock %}
 
 {% block scripts %}
