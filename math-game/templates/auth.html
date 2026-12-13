@@ -1,0 +1,49 @@
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% extends "base.html" %}
+
+{% block button %}<button id="backButton">Back</button>{% endblock %}
+
+{% block content %}
+            
+    <!-- sign in -->
+    <form>
+        <p>Sign in</p>
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Entry your username" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="text" id="password" name="password" placeholder="Entry your password" required>
+        </div>
+
+        <button type="button">Already have an account?</button>
+    </form>
+
+    <!-- sign up -->
+    <form hidden>
+        <p>Sign up</p>
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Entry your username" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="text" id="password" name="password" placeholder="Entry your password" required>
+        </div>
+
+        <button type="button">Don't have an account?</button>
+    </form>
+
+{% endblock %}
+
+{% block scripts %}
+        <script src="{{ url_for('static', filename='js/account.js') }}"></script>
+{% endblock %}
