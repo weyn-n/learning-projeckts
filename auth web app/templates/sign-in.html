@@ -7,7 +7,22 @@
 </head>
 <body>
     
+    <form>
+        <p>Sign In</p>
 
-    
+        <div>
+            <label for="Username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Entry your username" required>
+        </div>
+        <div>
+            <label for="Username">Password</label>
+            <input type="text" id="password" name="password" placeholder="Entry your password" required>
+        </div>
+
+        <button>Sign In</button>
+
+        <p>Don't have an account<a href="{{ url_for('sign_up') }}">Create</a></p>
+    </form>
+
 </body>
 </html>
