@@ -1,9 +1,18 @@
-from flask import Flask, render_template, request, redirect, url_for, flash
-import sqlite3
-
-APP_NAME = "User Auth"
-BD_PATH = "Users.db"
-TABLE_NAME = "users"
+from flask import Flask, render_template
 
 app = Flask(__name__)
-app.config["SECRET_KEY"]
+
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+@app.route("/sign-in")
+def sign_in():
+    return render_template("sign-in.html")
+
+@app.route("/sign-up")
+def sign_up():
+    return render_template("/sign-up.html")
+
+if __name__ == "__main__":
+    app.run(debug=True)
