@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
@@ -10,8 +10,17 @@ def home():
 def sign_in():
     return render_template("sign-in.html")
 
-@app.route("/sign-up")
+@app.route("/sign-up", methods=["GET", "POST"])
 def sign_up():
+
+    if request.method == "POST":
+
+        username = request.form.get("username")
+        password = request.form.get("password")
+
+        print(username)
+        print(password)
+
     return render_template("/sign-up.html")
 
 if __name__ == "__main__":
