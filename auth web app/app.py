@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request
+from werkzeug.security import generate_password_hash
 import sqlite3
 
 app = Flask(__name__)
@@ -32,7 +33,25 @@ def sign_up():
             print("password must contain at least 8 characters")
 
         else:
-            print("registration successful")
+            hashed_password = generate_password_hash(password)
+
+            connection = sqlite3.connect("auth.db")
+
+            try:
+                connection.execute(
+                    "INSERT INTO users (username, password) VALUES (?, ?)",
+                    (username, hashed_password)
+                )
+
+                connection.commit()
+                print("registration successful")
+
+            except sqlite3.IntegrityError:
+                print("username already exists")
+
+            finally:
+                connection.close()           
+            
 
     return render_template("/sign-up.html")
 
@@ -40,7 +59,7 @@ def create_database():
     connection = sqlite3.connect("auth.db")
 
     connection.execute("""
-        CREATE TABLE IF NOT EXISTS user (
+        CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             username TEXT UNIQUE NOT NULL,
             password TEXT NOT NULL
@@ -51,4 +70,5 @@ def create_database():
     connection.close()
 
 if __name__ == "__main__":
+    create_database()
     app.run(debug=True)
