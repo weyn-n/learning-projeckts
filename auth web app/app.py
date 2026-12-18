@@ -15,11 +15,23 @@ def sign_up():
 
     if request.method == "POST":
 
-        username = request.form.get("username")
-        password = request.form.get("password")
+        username = request.form.get("username").strip()
+        password = request.form.get("password").strip()
 
         print(username)
         print(password)
+
+        if not username or not password:
+            print("all fields are required")
+
+        elif len(username) < 4:
+            print("usernaem must contain at least 4 characters")
+
+        elif len(password) < 8:
+            print("password must contain at least 8 characters")
+
+        else:
+            print("registration successful")
 
     return render_template("/sign-up.html")
 
