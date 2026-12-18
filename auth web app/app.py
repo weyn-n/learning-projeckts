@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request
+import sqlite3
 
 app = Flask(__name__)
 
@@ -34,6 +35,20 @@ def sign_up():
             print("registration successful")
 
     return render_template("/sign-up.html")
+
+def create_database():
+    connection = sqlite3.connect("auth.db")
+
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS user (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT UNIQUE NOT NULL,
+            password TEXT NOT NULL
+        )
+    """)
+
+    connection.commit()
+    connection.close()
 
 if __name__ == "__main__":
     app.run(debug=True)
