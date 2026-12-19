@@ -1,8 +1,26 @@
 from flask import Flask, render_template, request, redirect, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
+import os
 
 app = Flask(__name__)
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATABASE = os.path.join(BASE_DIR, "auth.db")
+
+def create_database():
+    connection = sqlite3.connect(DATABASE)
+
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT UNIQUE NOT NULL,
+            password TEXT NOT NULL
+        )
+    """)
+
+    connection.commit()
+    connection.close()
 
 @app.route("/")
 def home():
@@ -31,7 +49,7 @@ def sign_up():
         else:
             hashed_password = generate_password_hash(password)
 
-            connection = sqlite3.connect("auth.db")
+            connection = sqlite3.connect(DATABASE)
 
             try:
                 connection.execute(
@@ -63,7 +81,7 @@ def sign_in():
         print(username)
         print(password)
 
-        connection = sqlite3.connect("auth.db")
+        connection = sqlite3.connect(DATABASE)
         connection.row_factory = sqlite3.Row
 
         user = connection.execute(
@@ -90,19 +108,6 @@ def account():
 
     return render_template("account.html")
 
-def create_database():
-    connection = sqlite3.connect("auth.db")
-
-    connection.execute("""
-        CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            username TEXT UNIQUE NOT NULL,
-            password TEXT NOT NULL
-        )
-    """)
-
-    connection.commit()
-    connection.close()
 
 if __name__ == "__main__":
     create_database()
