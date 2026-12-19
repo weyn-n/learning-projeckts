@@ -1,9 +1,13 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, session
 from werkzeug.security import generate_password_hash, check_password_hash
+from dotenv import load_dotenv
 import sqlite3
 import os
 
+load_dotenv()
+
 app = Flask(__name__)
+app.secret_key = os.getenv("SECRET_KEY_MATH_GAME")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASE = os.path.join(BASE_DIR, "auth.db")
@@ -91,22 +95,19 @@ def sign_in():
 
         connection.close()
 
-        if user is None:
-            print("user does not exist")
-
-        elif not check_password_hash(user["password"], password):
-            print("password is incorrect")
-
-        else:
-            print("Sign in is successful")
+        if user and check_password_hash(user["password"], password):
+            session["username"] = user["username"]
+            print("sign in is successful")
             return redirect(url_for("account"))
+
+        return print("invalid username or password")
 
     return render_template("sign-in.html")
 
 @app.route("/account")
 def account():
-
-    return render_template("account.html")
+    username = session.get("username")
+    return render_template("account.html", username=username)
 
 
 if __name__ == "__main__":
