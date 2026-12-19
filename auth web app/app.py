@@ -106,7 +106,12 @@ def sign_in():
 
 @app.route("/account")
 def account():
+
+    if "username" not in session:
+        return redirect(url_for("sign_in"))
+    
     username = session.get("username")
+    
     return render_template("account.html", username=username)
 
 
