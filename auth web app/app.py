@@ -46,7 +46,9 @@ def sign_up():
                 print("username already exists")
 
             finally:
-                connection.close()           
+                connection.close()     
+            
+            return redirect(url_for("sign_in"))      
             
     return render_template("/sign-up.html")
 
