@@ -8,10 +8,6 @@ app = Flask(__name__)
 def home():
     return render_template("index.html")
 
-@app.route("/sign-in")
-def sign_in():
-    return render_template("sign-in.html")
-
 @app.route("/sign-up", methods=["GET", "POST"])
 def sign_up():
 
@@ -52,8 +48,14 @@ def sign_up():
             finally:
                 connection.close()           
             
-
     return render_template("/sign-up.html")
+
+@app.route("/sign-in")
+def sign_in():
+
+
+
+    return render_template("sign-in.html")
 
 def create_database():
     connection = sqlite3.connect("auth.db")
