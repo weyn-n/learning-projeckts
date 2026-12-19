@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request
-from werkzeug.security import generate_password_hash
+from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
 
 app = Flask(__name__)
@@ -53,7 +53,30 @@ def sign_up():
 @app.route("/sign-in")
 def sign_in():
 
+    if request.method == "POST":
 
+        username = request.form.get("username").strip
+        password = request.form.get("password").strip
+
+        print(username)
+        print(password)
+
+        connection = sqlite3.connect("auth.db")
+        connection.row_factory = sqlite3.Row
+
+        user = connection.execute(
+            "SELECT * FROM users WHERE username = ?",
+            (username,)
+        ).fetchone()
+
+        if user is None:
+            print("user does not exist")
+
+        elif not check_password_hash(user["password"], password):
+            print("password is incorrect")
+
+        else:
+            print("Sign in is successful")
 
     return render_template("sign-in.html")
 
