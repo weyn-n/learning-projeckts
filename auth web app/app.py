@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
 
@@ -50,13 +50,13 @@ def sign_up():
             
     return render_template("/sign-up.html")
 
-@app.route("/sign-in")
+@app.route("/sign-in", methods=["GET", "POST"])
 def sign_in():
 
     if request.method == "POST":
 
-        username = request.form.get("username").strip
-        password = request.form.get("password").strip
+        username = request.form.get("username").strip()
+        password = request.form.get("password").strip()
 
         print(username)
         print(password)
@@ -69,6 +69,8 @@ def sign_in():
             (username,)
         ).fetchone()
 
+        connection.close()
+
         if user is None:
             print("user does not exist")
 
@@ -77,6 +79,7 @@ def sign_in():
 
         else:
             print("Sign in is successful")
+            return redirect(url_for("account"))
 
     return render_template("sign-in.html")
 
