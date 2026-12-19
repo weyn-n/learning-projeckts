@@ -57,6 +57,11 @@ def sign_in():
 
     return render_template("sign-in.html")
 
+@app.route("/account")
+def account():
+
+    return render_template("account.html")
+
 def create_database():
     connection = sqlite3.connect("auth.db")
 
