@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <h3>I'm thinking of a number between 1-100</h3>
+        <h3>Can you guess it?</h3>
+
+        <input type="text" placeholder="Num" id="guess"><br>
+        <button onclick="play()" id="my_btn">GUESS</button>
+
+        <p id="message1">No. Of Guesses: 0</p>
+        <p id="message2">Guessed Numbers are: None</p>
+        <p id="message3"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
