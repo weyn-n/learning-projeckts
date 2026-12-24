@@ -19,7 +19,14 @@
 
         <div class="navbar">
             <p>Math Game</p>
-            <button id="backButton">Back</button>
+
+            <a href="{{ url_for('home') }}">Back</a>
+
+            {% if session.get("username") %}
+                <a href="{{ url_for('auth.account') }}">Account</a>
+            {% else %}
+                <a href="{{ url_for('auth.sign_in') }}">Sign In</a>
+            {% endif %}
         </div>
 
         {% block content %}{% endblock %}

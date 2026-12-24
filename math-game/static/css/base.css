@@ -34,7 +34,7 @@ body {
     text-align: center;
 }
 
-.navbar button {
+.navbar a {
     position: absolute;
     right: 25px;
     background-color: #2563EB;
@@ -46,4 +46,8 @@ body {
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
 }
