@@ -1,10 +1,10 @@
-from flask import Blueprint, Flask, render_template, request, redirect, url_for, session
+from flask import Blueprint, render_template, request, redirect, url_for, session
 from werkzeug.security import generate_password_hash, check_password_hash
-from dotenv import load_dotenv
 import sqlite3
 import os
 
-auth = Blueprint("auth", __name__   )
+auth = Blueprint("auth", __name__)
+auth.secret_key = os.getenv("SECRET_KEY_MATH_GAME")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASE = os.path.join(BASE_DIR, "auth.db")
@@ -28,8 +28,8 @@ def sign_up():
 
     if request.method == "POST":
 
-        username = request.form.get("username").strip()
-        password = request.form.get("password").strip()
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
 
         print(username)
         print(password)
@@ -60,20 +60,26 @@ def sign_up():
             except sqlite3.IntegrityError:
                 print("username already exists")
 
+                return render_template(
+                    "sign-up.html",
+                    error="Username already exists"
+                )
+
             finally:
-                connection.close()     
+                if connection:
+                    connection.close()    
             
-            return redirect(url_for("sign_in"))      
+            return redirect(url_for("auth.sign_in"))      
             
-    return render_template("/sign-up.html")
+    return render_template("sign-up.html")
 
 @auth.route("/sign-in", methods=["GET", "POST"])
 def sign_in():
 
     if request.method == "POST":
 
-        username = request.form.get("username").strip()
-        password = request.form.get("password").strip()
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
 
         print(username)
         print(password)
@@ -91,7 +97,7 @@ def sign_in():
         if user and check_password_hash(user["password"], password):
             session["username"] = user["username"]
             print("sign in is successful")
-            return redirect(url_for("account"))
+            return redirect(url_for("auth.account"))
 
         return print("invalid username or password")
 
@@ -101,7 +107,7 @@ def sign_in():
 def account():
 
     if "username" not in session:
-        return redirect(url_for("sign_in"))
+        return redirect(url_for("auth.sign_in"))
     
     username = session.get("username")
     

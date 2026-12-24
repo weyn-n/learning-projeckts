@@ -7,7 +7,7 @@
 {% block content %}
             
     <div class="auth-card">
-        <form>
+        <form action="{{ url_for('auth.sign_up') }}" method="POST">
             <p>Sign up</p>
         
             <div class="form-group">
