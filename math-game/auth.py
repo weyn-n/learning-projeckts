@@ -95,7 +95,8 @@ def sign_in():
         connection.close()
 
         if user and check_password_hash(user["password"], password):
-            session["username"] = user["username"]
+            session["user_id"] = user[0]
+            session["username"] = user[1]
             print("sign in is successful")
             return redirect(url_for("auth.account"))
 
@@ -110,8 +111,9 @@ def account():
         return redirect(url_for("auth.sign_in"))
     
     username = session.get("username")
-    
-    return render_template("account.html", username=username)
+    user_id = session.get("user_id")
+
+    return render_template("account.html", username=username, user_id=user_id)
 
 @auth.route("/logout")
 def logout():
