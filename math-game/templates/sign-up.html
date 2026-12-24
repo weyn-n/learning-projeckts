@@ -4,13 +4,9 @@
 
 {% extends "base.html" %}
 
-{% block button %}<button id="backButton">Back</button>{% endblock %}
-
 {% block content %}
-    
+            
     <div class="auth-card">
-
-        <!-- sign up -->
         <form>
             <p>Sign up</p>
         
@@ -28,28 +24,8 @@
         
             <p>Already have an account?<button type="button">Sign In</button></p>
         </form>
-        
-        <!-- sign in -->
-        <form hidden>
-            <p>Sign in</p>
-        
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input type="text" id="username" name="username" placeholder="Entry your username" required>
-            </div>
-        
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="text" id="password" name="password" placeholder="Entry your password" required>
-            </div>
-        
-            <button>Sign In</button>
-        
-            <p>Don't have an account?<button type="button">Create Account</button></p>
-        </form>
-
     </div>
-    
+
 {% endblock %}
 
 {% block scripts %}
