@@ -112,3 +112,10 @@ def account():
     username = session.get("username")
     
     return render_template("account.html", username=username)
+
+@auth.route("/logout")
+def logout():
+
+    session.pop("username", None)
+
+    return redirect(url_for("home"))
