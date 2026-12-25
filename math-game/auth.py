@@ -124,3 +124,26 @@ def logout():
     session.pop("username", None)
 
     return redirect(url_for("home"))
+
+@auth.route("/delete_account")
+def delete_account():
+
+    if "user_id" not in session:
+        return redirect(url_for("auth.sign-in"))
+
+    user_id = session["user_id"]
+
+    conn = sqlite3.connect(DATABASE)
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "DELETE FROM users WHERE = ?",
+        (user_id),
+    )
+
+    conn.commit()
+    conn.close()
+
+    conn.clear()
+
+    return redirect(url_for("home"))
