@@ -16,7 +16,8 @@ def create_database():
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             username TEXT UNIQUE NOT NULL,
-            password TEXT NOT NULL
+            password TEXT NOT NULL,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
         )
     """)
 
@@ -97,6 +98,7 @@ def sign_in():
         if user and check_password_hash(user["password"], password):
             session["user_id"] = user[0]
             session["username"] = user[1]
+            session["created_at"] = user[3]
             print("sign in is successful")
             return redirect(url_for("auth.account"))
 
@@ -112,8 +114,9 @@ def account():
     
     username = session.get("username")
     user_id = session.get("user_id")
+    created_at = session.get("created_at")
 
-    return render_template("account.html", username=username, user_id=user_id)
+    return render_template("account.html", username=username, user_id=user_id, created_at=created_at)
 
 @auth.route("/logout")
 def logout():
