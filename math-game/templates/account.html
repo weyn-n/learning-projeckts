@@ -1,3 +1,7 @@
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
 {% extends "base.html" %}
 
 {% block content %}
@@ -5,10 +9,26 @@
         <p>Username: {{ username }}</p>
         <p>User ID: {{ user_id }}</p>
         <p>Account created: {{ created_at }}</p>
-        <form action="{{ url_for('auth.delete_account') }}" method="POST">
-                <button type="submit">Delete Account</button>
-        </form>
-            
+
+        <button id="openModal">Delete Account</button>
+
+        <div class="modal" id="modal">
+                <div class="modal-contnt">
+                        <h2>Delete account?</h2>
+                        <p>Are you sure you want to delete your account?</p>
+
+                        <button id="closeModal">Cancel</button>
+
+                        <form action="{{ url_for('auth.delete_account') }}" method="POST">
+                                <button type="submit">Delete Account</button>
+                        </form>
+                </div>
+        </div>
+  
         <a href="{{ url_for('auth.logout') }}" class="logout-btn">Logout</a>
 
+{% endblock %}
+
+{% block scripts %}
+        <script src="{{ url_for('static', filename='js/account.js') }}"></script>
 {% endblock %}
