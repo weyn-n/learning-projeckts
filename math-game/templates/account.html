@@ -10,14 +10,30 @@
         <p>User ID: {{ user_id }}</p>
         <p>Account created: {{ created_at }}</p>
 
-        <button id="openModal">Delete Account</button>
+        <button id="openChangeModal">Change Password</button>
 
-        <div class="modal" id="modal">
-                <div class="modal-contnt">
+        <div class="change-modal" id="changeModal">
+                <div class="change-modal-content">
                         <h2>Delete account?</h2>
                         <p>Are you sure you want to delete your account?</p>
 
-                        <button id="closeModal">Cancel</button>
+                        <button id="closeChangeModal">Cancel</button>
+
+                        <form action="{{ url_for('auth.delete_account') }}" method="POST">
+                                <button type="submit">Delete Account</button>
+                        </form>
+                </div>
+        </div>
+
+
+        <button id="openDelModal">Delete Account</button>
+
+        <div class="del-modal" id="delModal">
+                <div class="del-modal-content">
+                        <h2>Delete account?</h2>
+                        <p>Are you sure you want to delete your account?</p>
+
+                        <button id="closeDelModal">Cancel</button>
 
                         <form action="{{ url_for('auth.delete_account') }}" method="POST">
                                 <button type="submit">Delete Account</button>

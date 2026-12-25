@@ -82,9 +82,9 @@
     text-decoration: underline;
 }
 
-/* modal */
+/* modals */
 
-.modal {
+.del-modal {
     display: none;
     position: fixed;
     top: 0;
@@ -96,10 +96,9 @@
     align-items: center;
 }
 
-.modal-comtent {
+.del-modal-content {
     background-color: #FFFFFF;
     padding: 25px;
     border-radius: 10px;
-    width: 300px;
-    text-align: center;
+    width: 300px;text-align: center;
 }

@@ -1,11 +1,11 @@
-var modal = document.getElementById("modal"); 
-var openModal = document.getElementById("openModal"); 
-var closeModal = document.getElementById("closeModal"); 
+var delModal = document.getElementById("delModal"); 
+var openDelModal = document.getElementById("openDelModal"); 
+var closeDelModal = document.getElementById("closeDelModal"); 
 
-openModal.onclick = function() {
-    modal.style.display = "flex";
+openDelModal.onclick = function() {
+    delModal.style.display = "flex";
 }
 
-closeModal.onclick = function() {
-    modal.style.display = "none";
+closeDelModal.onclick = function() {
+    delModal.style.display = "none";
 }
