@@ -102,9 +102,7 @@ def sign_in():
             print("sign in is successful")
             return redirect(url_for("auth.account"))
 
-        return print("invalid username or password")
-
-    return render_template("sign-in.html")
+    return render_template("sign-in.html", error="invalid username or password")
 
 @auth.route("/account")
 def account():
@@ -125,7 +123,7 @@ def logout():
 
     return redirect(url_for("home"))
 
-@auth.route("/delete_account")
+@auth.route("/delete_account", methods=["POST"])
 def delete_account():
 
     if "user_id" not in session:
@@ -137,13 +135,13 @@ def delete_account():
     cursor = conn.cursor()
 
     cursor.execute(
-        "DELETE FROM users WHERE = ?",
-        (user_id),
+        "DELETE FROM users WHERE id = ?",
+        (user_id,)
     )
 
     conn.commit()
     conn.close()
 
-    conn.clear()
+    session.clear()
 
     return redirect(url_for("home"))

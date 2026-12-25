@@ -5,6 +5,9 @@
         <p>Username: {{ username }}</p>
         <p>User ID: {{ user_id }}</p>
         <p>Account created: {{ created_at }}</p>
+        <form action="{{ url_for('auth.delete_account') }}" method="POST">
+                <button type="submit">Delete Account</button>
+        </form>
             
         <a href="{{ url_for('auth.logout') }}" class="logout-btn">Logout</a>
 
