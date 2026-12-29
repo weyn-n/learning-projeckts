@@ -6,6 +6,12 @@ copyButton.addEventListener("click", async () => {
     var blue = document.getElementById("blue").value;
 
     await navigator.clipboard.writeText('rgb(' + red + ',' + green + ',' + blue + ')');
+
+    copyButton.textContent = "Color copied!";
+
+    setTimeout(() => {
+        copyButton.textContent = "COPY";
+    }, 2000);
 })
 
 function colors(){   
